@@ -1,0 +1,34 @@
+* {
+    bg:      #EAF4FFF2;
+    bg-alt:  #FFFFFFCC;
+    fg:      #1B3A5C;
+    muted:   #6B86A0;
+    accent:  #4FA3E0;
+    font:    "Inter 11";
+    background-color: transparent;
+    text-color: @fg;
+}
+window {
+    width: 560px;
+    location: north;
+    anchor: north;
+    y-offset: 40px;
+    background-color: @bg;
+    border: 1px;
+    border-color: #A9CBEA;
+    border-radius: 14px;
+}
+mainbox { padding: 14px; spacing: 10px; children: [ inputbar, message, listview, mode-switcher ]; }
+inputbar { padding: 10px 12px; background-color: @bg-alt; border-radius: 10px; spacing: 8px; children: [ prompt, entry ]; }
+prompt { text-color: @accent; }
+entry { placeholder: "Поиск программ…"; placeholder-color: @muted; }
+message { padding: 4px 8px; }
+textbox { text-color: @muted; }
+listview { lines: 8; columns: 1; fixed-height: true; scrollbar: false; spacing: 2px; }
+element { padding: 7px 10px; border-radius: 8px; spacing: 10px; }
+element-icon { size: 28px; }
+element-text { vertical-align: 0.5; }
+element selected.normal { background-color: @accent; text-color: #FFFFFF; }
+mode-switcher { spacing: 8px; }
+button { padding: 6px; border-radius: 8px; background-color: @bg-alt; horizontal-align: 0.5; }
+button selected { background-color: @accent; text-color: #FFFFFF; }

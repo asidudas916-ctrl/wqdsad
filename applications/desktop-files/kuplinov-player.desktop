@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kuplinov Player
+Comment=Музыка и видео
+Exec=mpv --player-operation-mode=pseudo-gui -- %U
+Icon=multimedia-video-player
+Terminal=false
+Categories=AudioVideo;Player;
+StartupNotify=true

@@ -1,0 +1,49 @@
+# KuplinovOS — верхняя панель (логотип/меню слева, трей и часы справа)
+rounded = 0
+border_width = 0
+border_sides = TBLR
+border_content_tint_weight = 0
+background_content_tint_weight = 0
+background_color = #EAF4FF 80
+border_color = #FFFFFF 0
+background_color_hover = #EAF4FF 80
+border_color_hover = #FFFFFF 0
+background_color_pressed = #EAF4FF 80
+border_color_pressed = #FFFFFF 0
+
+panel_items = L:SC
+panel_size = 100% 26
+panel_margin = 0 0
+panel_padding = 8 0 8
+panel_background_id = 1
+panel_position = top center horizontal
+panel_layer = top
+panel_dock = 0
+wm_menu = 0
+strut_policy = follow_size
+panel_window_name = kuplinov-top
+disable_transparency = 0
+mouse_effects = 0
+
+launcher_padding = 4 2 4
+launcher_background_id = 0
+launcher_icon_background_id = 0
+launcher_icon_size = 18
+launcher_icon_asb = 100 0 0
+launcher_icon_theme = elementary
+launcher_tooltip = 1
+launcher_item_app = /usr/share/applications/kuplinov-start.desktop
+
+systray_padding = 6 2 6
+systray_background_id = 0
+systray_sort = ascending
+systray_icon_size = 16
+systray_icon_asb = 100 0 0
+
+time1_format = %a %e %b  %H:%M
+time1_font = Sans 9
+clock_font_color = #1B3A5C 100
+clock_padding = 8 0
+clock_background_id = 0
+clock_tooltip = %A, %d %B %Y
+clock_lclick_command = zenity --calendar --title=Календарь

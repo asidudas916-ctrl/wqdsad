@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kuplinov Terminal
+Comment=Терминал
+Exec=lxterminal
+Icon=utilities-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
+StartupNotify=true

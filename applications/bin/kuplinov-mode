@@ -1,0 +1,17 @@
+#!/bin/sh
+# Режимы: lite (всё выключено) | normal (плавные окна) | winter (плавные окна + снег)
+# Использование: kuplinov-mode [lite|normal|winter|status]
+CFG="$HOME/.config/kuplinov"; mkdir -p "$CFG"
+[ "$1" = status ] && { cat "$CFG/mode" 2>/dev/null || echo normal; exit 0; }
+mode="${1:-$(cat "$CFG/mode" 2>/dev/null || echo normal)}"
+echo "$mode" > "$CFG/mode"
+pkill -x xsnow 2>/dev/null
+pkill -x picom 2>/dev/null
+sleep 0.3
+case "$mode" in
+  lite)   ;;
+  normal) picom --config /usr/share/kuplinov/picom.conf -b ;;
+  winter) picom --config /usr/share/kuplinov/picom.conf -b
+          setsid -f xsnow -nosanta -notrees -snowflakes 60 >/dev/null 2>&1 ;;
+  *) echo "Неизвестный режим: $mode"; exit 1 ;;
+esac

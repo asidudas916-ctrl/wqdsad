@@ -1,0 +1,6 @@
+#!/bin/sh
+# Kuplinov Start — меню приложений: поиск, недавние (по частоте), вкладка «Питание» (Ctrl+Tab).
+pkill -x rofi && exit 0
+exec rofi -modi "drun,Питание:kuplinov-power" -show drun -sort -show-icons -icon-theme elementary \
+  -theme /usr/share/kuplinov/rofi/kuplinov.rasi -drun-display-format "{name}" \
+  -display-drun "Приложения" -mesg "Пользователь: $USER@$(hostname)   |   Ctrl+Tab — питание"

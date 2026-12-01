@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=О KuplinovOS
+Comment=Информация о системе
+Exec=kuplinov-about
+Icon=help-about
+Terminal=false
+Categories=System;
+StartupNotify=true

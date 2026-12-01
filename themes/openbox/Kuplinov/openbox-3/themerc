@@ -1,0 +1,100 @@
+# KuplinovOS — тема Openbox (белая/ледяная, «светофор» слева)
+border.width: 1
+padding.width: 10
+padding.height: 6
+window.handle.width: 0
+window.client.padding.width: 0
+window.active.border.color: #A9CBEA
+window.inactive.border.color: #D5E3F0
+window.active.title.separator.color: #A9CBEA
+window.inactive.title.separator.color: #D5E3F0
+window.active.client.color: #FFFFFF
+window.inactive.client.color: #FFFFFF
+
+window.active.title.bg: Flat Gradient Vertical
+window.active.title.bg.color: #F7FBFF
+window.active.title.bg.color.to: #D9EAF8
+window.inactive.title.bg: Flat Solid
+window.inactive.title.bg.color: #EEF4FA
+window.active.label.bg: Parentrelative
+window.inactive.label.bg: Parentrelative
+window.active.label.text.color: #1B3A5C
+window.inactive.label.text.color: #8398AC
+window.label.text.justify: Center
+
+window.active.handle.bg: Flat Solid
+window.active.handle.bg.color: #D9EAF8
+window.inactive.handle.bg: Flat Solid
+window.inactive.handle.bg.color: #EEF4FA
+window.active.grip.bg: Flat Solid
+window.active.grip.bg.color: #D9EAF8
+window.inactive.grip.bg: Flat Solid
+window.inactive.grip.bg.color: #EEF4FA
+
+window.active.button.unpressed.bg: Parentrelative
+window.active.button.pressed.bg: Parentrelative
+window.active.button.hover.bg: Parentrelative
+window.active.button.disabled.bg: Parentrelative
+window.active.button.toggled.unpressed.bg: Parentrelative
+window.active.button.toggled.pressed.bg: Parentrelative
+window.active.button.toggled.hover.bg: Parentrelative
+window.inactive.button.unpressed.bg: Parentrelative
+window.inactive.button.pressed.bg: Parentrelative
+window.inactive.button.hover.bg: Parentrelative
+window.inactive.button.disabled.bg: Parentrelative
+window.inactive.button.toggled.unpressed.bg: Parentrelative
+window.inactive.button.toggled.pressed.bg: Parentrelative
+window.inactive.button.toggled.hover.bg: Parentrelative
+
+window.active.button.unpressed.image.color: #7D93A8
+window.active.button.pressed.image.color: #1B3A5C
+window.active.button.hover.image.color: #4A6580
+window.active.button.disabled.image.color: #C5D3E0
+window.active.button.toggled.unpressed.image.color: #7D93A8
+window.active.button.toggled.pressed.image.color: #1B3A5C
+window.active.button.toggled.hover.image.color: #4A6580
+window.inactive.button.unpressed.image.color: #C5D3E0
+window.inactive.button.pressed.image.color: #8398AC
+window.inactive.button.hover.image.color: #8398AC
+window.inactive.button.disabled.image.color: #D5E3F0
+window.inactive.button.toggled.unpressed.image.color: #C5D3E0
+window.inactive.button.toggled.pressed.image.color: #8398AC
+window.inactive.button.toggled.hover.image.color: #8398AC
+
+# «светофор» (если ваша версия Openbox не поддерживает поштучные цвета — кнопки будут одного цвета)
+window.active.button.close.unpressed.image.color: #FF5F57
+window.active.button.close.hover.image.color: #FF3B30
+window.active.button.close.pressed.image.color: #C9302A
+window.active.button.iconify.unpressed.image.color: #FEBC2E
+window.active.button.iconify.hover.image.color: #F5A800
+window.active.button.iconify.pressed.image.color: #C98A00
+window.active.button.max.unpressed.image.color: #28C840
+window.active.button.max.hover.image.color: #1FAA35
+window.active.button.max.pressed.image.color: #178A29
+window.active.button.max.toggled.unpressed.image.color: #28C840
+
+menu.border.width: 1
+menu.border.color: #A9CBEA
+menu.overlap: 0
+menu.title.bg: Flat Solid
+menu.title.bg.color: #D9EAF8
+menu.title.text.color: #1B3A5C
+menu.title.text.justify: Center
+menu.items.bg: Flat Solid
+menu.items.bg.color: #F7FBFF
+menu.items.text.color: #1B3A5C
+menu.items.disabled.text.color: #8398AC
+menu.items.active.bg: Flat Solid
+menu.items.active.bg.color: #4FA3E0
+menu.items.active.text.color: #FFFFFF
+
+osd.border.width: 1
+osd.border.color: #A9CBEA
+osd.bg: Flat Solid
+osd.bg.color: #F7FBFF
+osd.label.bg: Parentrelative
+osd.label.text.color: #1B3A5C
+osd.hilight.bg: Flat Solid
+osd.hilight.bg.color: #4FA3E0
+osd.unhilight.bg: Flat Solid
+osd.unhilight.bg.color: #D9EAF8

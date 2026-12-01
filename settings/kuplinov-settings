@@ -1,0 +1,37 @@
+#!/bin/sh
+# Kuplinov Settings — центр настроек (zenity, ~0 МБ в фоне)
+term() { t=$(mktemp); { printf '%s\n' "$1"; printf '%s\n' 'echo; read -r -p "Нажмите Enter..." _'; } > "$t"; lxterminal -e "bash $t"; }
+while true; do
+  c=$(zenity --list --title="Kuplinov Settings" --width=440 --height=470 \
+    --column=id --column="Раздел" --hide-column=1 --print-column=1 \
+    wall "Обои" \
+    theme "Темы и оформление" \
+    mode "Режим: Lite / Normal / Winter Effects" \
+    display "Экран" \
+    sound "Звук" \
+    net "Интернет" \
+    users "Пользователи" \
+    time "Дата и время" \
+    perf "Производительность (память, zram, swap)" \
+    apps "Управление приложениями" \
+    about "Информация о системе") || exit 0
+  case "$c" in
+    wall)
+      f=$(zenity --file-selection --title="Выберите обои" --filename=/usr/share/backgrounds/kuplinov/) && \
+        pcmanfm --set-wallpaper "$f" --wallpaper-mode=crop ;;
+    theme)   lxappearance ;;
+    mode)
+      m=$(zenity --list --title="Режим" --width=420 --height=260 --column=id --column="Режим" --hide-column=1 --print-column=1 \
+          lite "Lite Mode — без эффектов (максимум скорости)" \
+          normal "Normal Mode — плавное появление окон" \
+          winter "Winter Effects Mode — плавные окна + снег") && kuplinov-mode "$m" ;;
+    display) arandr ;;
+    sound)   lxterminal -e alsamixer ;;
+    net)     nm-connection-editor ;;
+    users)   term "echo 'Смена пароля текущего пользователя:'; passwd; echo 'Добавить пользователя: sudo adduser ИМЯ'" ;;
+    time)    term "sudo dpkg-reconfigure tzdata" ;;
+    perf)    term "free -h; echo; swapon --show; echo; zramctl; echo; echo 'Размер zram: sudo nano /etc/default/zramswap (параметр PERCENT), затем sudo systemctl restart zramswap'" ;;
+    apps)    synaptic-pkexec ;;
+    about)   kuplinov-about ;;
+  esac
+done

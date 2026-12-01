@@ -1,0 +1,10 @@
+#!/bin/sh
+cpu="$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2)"
+bits="32-бит"; grep -qw lm /proc/cpuinfo && bits="процессор 64-бит (система может быть 32-бит)"
+zenity --info --width=420 --title="О системе" --text="<b>KuplinovOS 1.0</b>
+на базе $(. /etc/os-release; echo "$VERSION_CODENAME") / Debian
+Ядро: $(uname -r) ($(uname -m))
+Процессор:$cpu
+$bits
+ОЗУ: $(awk '/MemTotal/ {printf "%d МБ", $2/1024}' /proc/meminfo)
+Режим: $(kuplinov-mode status)"

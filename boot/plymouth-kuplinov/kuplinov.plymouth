@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=KuplinovOS
+Description=Зимний экран загрузки KuplinovOS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/kuplinov
+ScriptFile=/usr/share/plymouth/themes/kuplinov/kuplinov.script

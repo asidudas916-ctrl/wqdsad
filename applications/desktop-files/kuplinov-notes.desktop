@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kuplinov Notes
+Comment=Блокнот
+Exec=mousepad
+Icon=accessories-text-editor
+Terminal=false
+Categories=Utility;TextEditor;
+StartupNotify=true

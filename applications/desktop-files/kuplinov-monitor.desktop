@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kuplinov Monitor
+Comment=Системный монитор
+Exec=lxtask
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;
+StartupNotify=true

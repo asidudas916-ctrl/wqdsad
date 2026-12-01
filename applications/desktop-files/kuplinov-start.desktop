@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kuplinov Start
+Comment=Меню приложений
+Exec=kuplinov-start
+Icon=kuplinovos
+Terminal=false
+Categories=System;
+StartupNotify=true

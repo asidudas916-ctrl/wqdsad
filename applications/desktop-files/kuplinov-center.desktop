@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kuplinov Center
+Comment=Центр приложений
+Exec=synaptic-pkexec
+Icon=system-software-install
+Terminal=false
+Categories=System;
+StartupNotify=true

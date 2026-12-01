@@ -1,0 +1,16 @@
+#!/bin/sh
+# Пасхалки. Ctrl+Alt+K — случайное сообщение. «kuplinov-egg storm» — 20 секунд метели.
+if [ "$1" = storm ]; then
+  prev="$(kuplinov-mode status)"
+  pkill -x xsnow; setsid -f xsnow -nosanta -notrees -snowflakes 400 >/dev/null 2>&1
+  notify-send -i weather-snow "Метель!" "Продержится 20 секунд."
+  sleep 20; kuplinov-mode "$prev"; exit 0
+fi
+msg="$(printf '%s\n' \
+ "Тсс... в этой системе всегда зима." \
+ "Секретный совет: Ctrl+Alt+K показывает такие сообщения." \
+ "Сугроб растёт. Сохраните файлы." \
+ "Снег идёт даже тут. Почти не тормозит." \
+ "Попробуйте в терминале: kuplinov-egg storm" \
+ "Холодно? Включите Lite Mode — процессор тоже замёрз." | shuf -n1)"
+notify-send -i kuplinovos "KuplinovOS" "$msg"

@@ -1,0 +1,71 @@
+#!/bin/sh
+set -e
+# Локали
+sed -i 's/^# *ru_RU.UTF-8/ru_RU.UTF-8/; s/^# *en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen
+locale-gen || true
+
+# Openbox: стандартный rc.xml + наш патч (тема, кнопки слева, горячие клавиши)
+mkdir -p /etc/skel/.config/openbox
+cp /etc/xdg/openbox/rc.xml /etc/skel/.config/openbox/rc.xml
+perl -0pi /usr/share/kuplinov/rc-patch.pl /etc/skel/.config/openbox/rc.xml
+chmod +x /etc/skel/.config/openbox/autostart
+
+# Название системы
+sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="KuplinovOS 1.0"/' /etc/os-release || true
+printf 'KuplinovOS 1.0 \\n \\l\n\n' > /etc/issue
+
+# Загрузочный экран
+plymouth-set-default-theme -R kuplinov || true
+
+# Кэш иконок
+gtk-update-icon-cache -f /usr/share/icons/hicolor 2>/dev/null || true
+
+# Спрятать дублирующие стандартные ярлыки (остаются «Kuplinov …»)
+for f in pcmanfm lxterminal mousepad lxtask synaptic netsurf-gtk mpv; do
+  p=/usr/share/applications/$f.desktop
+  [ -f "$p" ] && perl -0pi -e 's/\[Desktop Entry\]\n/[Desktop Entry]\nNoDisplay=true\n/' "$p"
+done
+
+# Лишние службы
+for s in ModemManager bluetooth cups avahi-daemon apt-daily.timer apt-daily-upgrade.timer; do
+  systemctl disable "$s" 2>/dev/null || true
+done
+
+# === Без паролей: автовход и в live-режиме, и в установленной системе ===
+cat > /usr/local/bin/kuplinov-live-autologin <<'SCRIPT'
+#!/bin/sh
+LIVE=0; grep -qw 'boot=live' /proc/cmdline && LIVE=1
+U=""
+if [ "$LIVE" = 1 ]; then
+  U=kuplinov
+  id "$U" >/dev/null 2>&1 || useradd -m -s /bin/bash -G sudo,audio,video,plugdev,netdev,cdrom "$U" 2>/dev/null || useradd -m -s /bin/bash "$U"
+else
+  U="$(getent passwd | awk -F: '$3>=1000 && $3<60000 {print $1; exit}')"
+fi
+[ -n "$U" ] || exit 0
+# пароль сбрасывается: всегда в live, один раз (после установки) в установленной системе
+if [ "$LIVE" = 1 ] || [ ! -e /var/lib/kuplinov-nopass ]; then
+  for x in "$U" user live; do id "$x" >/dev/null 2>&1 && passwd -d "$x" >/dev/null 2>&1; done
+  [ "$LIVE" = 1 ] || touch /var/lib/kuplinov-nopass
+fi
+printf '%s ALL=(ALL) NOPASSWD: ALL\n' "$U" > /etc/sudoers.d/kuplinov-nopass
+chmod 440 /etc/sudoers.d/kuplinov-nopass
+mkdir -p /etc/lightdm/lightdm.conf.d
+printf '[Seat:*]\nautologin-user=%s\nautologin-user-timeout=0\nautologin-session=openbox\n' "$U" \
+  > /etc/lightdm/lightdm.conf.d/60-kuplinov-autologin.conf
+SCRIPT
+chmod 755 /usr/local/bin/kuplinov-live-autologin
+cat > /etc/systemd/system/kuplinov-live-autologin.service <<'UNIT'
+[Unit]
+Description=KuplinovOS autologin without password
+After=live-config.service
+Before=display-manager.service lightdm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/kuplinov-live-autologin
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl enable kuplinov-live-autologin.service || true

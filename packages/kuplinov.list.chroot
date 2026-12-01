@@ -1,0 +1,77 @@
+# KuplinovOS — пакеты (Debian 12 bookworm). Только лёгкое. Без Recommends.
+# --- система / прошивки ---
+sudo
+nano
+dbus-x11
+policykit-1
+lxpolkit
+udisks2
+gvfs
+ntfs-3g
+exfat-fuse
+locales
+console-setup
+keyboard-configuration
+tzdata
+plymouth
+zram-tools
+intel-microcode
+amd64-microcode
+firmware-linux-free
+firmware-misc-nonfree
+firmware-realtek
+firmware-atheros
+firmware-iwlwifi
+firmware-brcm80211
+firmware-amd-graphics
+grub-pc
+# --- Xorg (старые видеокарты: intel/ati/nouveau + vesa/fbdev как запасной вариант) ---
+xserver-xorg-core
+xserver-xorg-input-libinput
+xserver-xorg-video-fbdev
+xserver-xorg-video-vesa
+xserver-xorg-video-intel
+xserver-xorg-video-ati
+xserver-xorg-video-nouveau
+x11-xserver-utils
+xinit
+# --- вход в систему ---
+lightdm
+lightdm-gtk-greeter
+# --- рабочий стол ---
+openbox
+tint2
+picom
+rofi
+dunst
+libnotify-bin
+pcmanfm
+lxappearance
+xsnow
+i3lock
+zenity
+arandr
+# --- оформление ---
+arc-theme
+elementary-icon-theme
+adwaita-icon-theme
+fonts-inter
+fonts-dejavu-core
+# --- приложения ---
+lxterminal
+mousepad
+lxtask
+synaptic
+netsurf-gtk
+mpv
+galculator
+xarchiver
+p7zip-full
+unzip
+zip
+viewnior
+# --- сеть и звук ---
+network-manager
+network-manager-gnome
+volumeicon-alsa
+alsa-utils

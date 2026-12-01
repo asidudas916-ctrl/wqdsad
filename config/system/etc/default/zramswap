@@ -1,0 +1,4 @@
+# Сжатый swap в ОЗУ (zram-tools). PERCENT — доля ОЗУ, которую zram может занять.
+ALGO=lz4
+PERCENT=50
+PRIORITY=100

@@ -1,0 +1,2 @@
+#!/bin/sh
+exec i3lock -c 1B3A5C

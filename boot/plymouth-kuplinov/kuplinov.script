@@ -1,0 +1,33 @@
+# KuplinovOS — минималистичный зимний экран загрузки
+Window.SetBackgroundTopColor(0.62, 0.79, 0.94);
+Window.SetBackgroundBottomColor(0.92, 0.96, 1.0);
+
+sw = Window.GetWidth();
+sh = Window.GetHeight();
+
+title = Image.Text("KuplinovOS", 0.106, 0.227, 0.361, 1, "Sans Bold 34");
+title_sprite = Sprite(title);
+title_sprite.SetPosition(sw / 2 - title.GetWidth() / 2, sh * 0.40, 10);
+
+sub = Image.Text("Версия 1.0", 0.29, 0.40, 0.52, 1, "Sans 12");
+sub_sprite = Sprite(sub);
+sub_sprite.SetPosition(sw / 2 - sub.GetWidth() / 2, sh * 0.40 + title.GetHeight() + 6, 10);
+
+bar_w = 260;
+bar_h = 6;
+bar_x = sw / 2 - bar_w / 2;
+bar_y = sh * 0.62;
+
+bar_bg = Image("bar_bg.png");
+bar_fg = Image("bar_fg.png");
+bg_sprite = Sprite(bar_bg.Scale(bar_w, bar_h));
+bg_sprite.SetPosition(bar_x, bar_y, 5);
+fg_sprite = Sprite();
+fg_sprite.SetPosition(bar_x, bar_y, 6);
+
+fun progress_cb(duration, progress) {
+    w = Math.Int(bar_w * progress);
+    if (w < 1) w = 1;
+    fg_sprite.SetImage(bar_fg.Scale(w, bar_h));
+}
+Plymouth.SetBootProgressFunction(progress_cb);

@@ -1,0 +1,14 @@
+#!/bin/sh
+# KuplinovOS — автозапуск (минимальный)
+mkdir -p "$HOME/.config/kuplinov"
+xsetroot -cursor_name left_ptr
+lxpolkit &
+dunst &
+pcmanfm --desktop --profile default &
+tint2 -c "$HOME/.config/tint2/top.tint2rc" &
+tint2 -c "$HOME/.config/tint2/dock.tint2rc" &
+sleep 1
+nm-applet &
+volumeicon &
+kuplinov-mode &
+( sleep 4; kuplinov-welcome ) &

@@ -1,0 +1,26 @@
+[global]
+    width = 320
+    height = 120
+    origin = top-right
+    offset = 16x36
+    corner_radius = 10
+    frame_width = 1
+    frame_color = "#9DC4E8"
+    font = Inter 10
+    padding = 12
+    horizontal_padding = 14
+    icon_position = left
+    max_icon_size = 40
+    follow = mouse
+[urgency_low]
+    background = "#EAF4FF"
+    foreground = "#1B3A5C"
+    timeout = 5
+[urgency_normal]
+    background = "#EAF4FF"
+    foreground = "#1B3A5C"
+    timeout = 8
+[urgency_critical]
+    background = "#FFE3E3"
+    foreground = "#7A1F1F"
+    timeout = 0

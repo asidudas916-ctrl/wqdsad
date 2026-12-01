@@ -1,0 +1,12 @@
+#!/bin/sh
+# Скрипт-режим для rofi: выключение / перезагрузка / выход / блокировка
+if [ -z "$1" ]; then
+  printf '%s\n' "Заблокировать экран" "Выйти из системы" "Перезагрузить" "Выключить"
+  exit 0
+fi
+case "$1" in
+  Заблокировать*) setsid -f kuplinov-lock >/dev/null 2>&1 ;;
+  Выйти*)         zenity --question --text="Выйти из системы?" && setsid -f openbox --exit >/dev/null 2>&1 ;;
+  Перезагрузить)  zenity --question --text="Перезагрузить компьютер?" && setsid -f systemctl reboot >/dev/null 2>&1 ;;
+  Выключить)      zenity --question --text="Выключить компьютер?" && setsid -f systemctl poweroff >/dev/null 2>&1 ;;
+esac

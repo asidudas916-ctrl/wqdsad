@@ -1,0 +1,4 @@
+#!/bin/sh
+notify-send -i kuplinovos -t 6000 "KuplinovOS" "Добро пожаловать в KuplinovOS!"
+# с шансом 1 из 5 — тихая пасхалка
+if [ $(( $(date +%s) % 5 )) -eq 0 ]; then sleep 7; kuplinov-egg; fi

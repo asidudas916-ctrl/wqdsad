@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kuplinov Settings
+Comment=Настройки системы
+Exec=kuplinov-settings
+Icon=preferences-system
+Terminal=false
+Categories=Settings;
+StartupNotify=true

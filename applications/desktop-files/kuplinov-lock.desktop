@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kuplinov Lock
+Comment=Экран блокировки
+Exec=kuplinov-lock
+Icon=system-lock-screen
+Terminal=false
+Categories=System;
+StartupNotify=true
