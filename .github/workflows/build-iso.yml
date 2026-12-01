@@ -1,0 +1,49 @@
+name: Build KuplinovOS ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: "Архитектура: i386 (32-бит, работает везде) или amd64"
+        default: "i386"
+        type: choice
+        options: [i386, amd64]
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Освободить место на диске
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Сборка в контейнере Debian 12
+        run: |
+          ARCH="${{ github.event.inputs.arch || 'i386' }}"
+          docker run --rm --privileged -e ARCH="$ARCH" -v "$PWD":/work -w /work debian:bookworm bash -c '
+            set -e
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y live-build debootstrap perl python3 debian-archive-keyring xz-utils
+            bash ./build.sh
+          '
+
+      - name: Лог сборки
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build/*.log
+          if-no-files-found: ignore
+
+      - name: ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: KuplinovOS-ISO
+          path: iso/*
+          compression-level: 0
